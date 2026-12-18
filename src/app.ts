@@ -7,6 +7,7 @@ import express, {
 import { pool } from "./db";
 import { userRouter } from "./module/users/user.route";
 import { profileRoute } from "./module/profile/profile.route";
+import { authRoute } from "./module/auth/auth.route";
 
 const app: Application = express();
 
@@ -18,6 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/users",userRouter);
 app.use("/api/v1/profile",profileRoute);
+app.use("/api/v1/auth",authRoute);
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
