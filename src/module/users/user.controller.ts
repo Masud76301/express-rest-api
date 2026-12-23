@@ -23,6 +23,8 @@ const createUser = async (req: Request, res: Response) => {
 
 
 const getAllUsers = async (req: Request, res: Response) => {
+console.log("From Controller",req.user);
+  
   try {
     const result = await userService.getAllUserFromDB ();
 
@@ -41,7 +43,9 @@ const getAllUsers = async (req: Request, res: Response) => {
 };
 
 const getSingleUser = async (req: Request, res: Response) => {
+  
   try {
+    
     const { id } = req.params;
     const result = await userService.getSingleUserFromDB(id as string);
 
